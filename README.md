@@ -4,10 +4,14 @@ Jeu de puzzle mobile-first PWA, sans build, sans compte, tout en local.
 
 ## 🎮 Jouer en ligne
 
-**https://mbr-eyes.github.io/chango/**
+Deux liens, tous deux alimentés par le même dépôt GitHub (un `git push` les met à jour) :
 
-Fonctionne sur ordinateur et sur téléphone (même Wi-Fi ou pas, c'est sur internet).
-Sur Android (Chrome) : menu ⋮ → **Installer l'application**. Sur iOS (Safari) : Partager → **Sur l'écran d'accueil**.
+| Lien | Remarque |
+|---|---|
+| **https://mbr-eyes.github.io/chango/** | GitHub Pages (officiel) — peut être bloqué selon le réseau |
+| **https://raw.githack.com/mbr-eyes/chango/main/index.html** | Même dépôt servi via githack — au 1ᵉʳ accès, cliquer **« Open the page »** une fois |
+
+Fonctionne sur ordinateur et sur téléphone. Sur Android (Chrome) : menu ⋮ → **Installer l'application**. Sur iOS (Safari) : Partager → **Sur l'écran d'accueil**.
 
 ## Comment lancer en local
 
@@ -43,7 +47,7 @@ Une fois installé, Chango fonctionne hors-ligne grâce au service worker.
 ```
 chango/
 ├── index.html              # HTML unique (tous les écrans)
-├── manifest.webmanifest    # Manifeste PWA
+├── manifest.json           # Manifeste PWA
 ├── sw.js                   # Service worker (cache hors-ligne)
 ├── styles.css              # Toutes les styles
 ├── server.ps1              # Serveur HTTP local (PowerShell)

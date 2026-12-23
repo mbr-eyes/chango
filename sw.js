@@ -3,14 +3,14 @@
 // Cache le jeu pour jouer hors-ligne.
 // ============================================================
 
-const CACHE_NAME = 'chango-v2.10';
+const CACHE_NAME = 'chango-v2.11';
 const OFFLINE_URL = './';
 
 // Fichiers essentiels à précharger pour fonctionner hors-ligne.
 const ASSETS = [
   './',
   './index.html',
-  './manifest.webmanifest',
+  './manifest.json',
   './styles.css',
   './src/main.js',
   './src/config.js',
