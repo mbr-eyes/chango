@@ -2,6 +2,13 @@
 
 Jeu de puzzle mobile-first PWA, sans build, sans compte, tout en local.
 
+## 🎮 Jouer en ligne
+
+**https://mbr-eyes.github.io/chango/**
+
+Fonctionne sur ordinateur et sur téléphone (même Wi-Fi ou pas, c'est sur internet).
+Sur Android (Chrome) : menu ⋮ → **Installer l'application**. Sur iOS (Safari) : Partager → **Sur l'écran d'accueil**.
+
 ## Comment lancer en local
 
 ```powershell
@@ -9,7 +16,20 @@ Jeu de puzzle mobile-first PWA, sans build, sans compte, tout en local.
 .\server.ps1
 ```
 
-Puis ouvrir `http://localhost:8123` dans le navigateur. Sur téléphone, utiliser l'adresse IP de l'ordinateur.
+Puis ouvrir `http://localhost:8123` dans le navigateur.
+
+## Déploiement
+
+Le site est publié sur **GitHub Pages** depuis la branche `main` du dépôt
+[`mbr-eyes/chango`](https://github.com/mbr-eyes/chango). Pour mettre à jour :
+
+```powershell
+git add -A
+git commit -m "Description du changement"
+git push
+```
+
+Pages reconstruit automatiquement en ~1 minute.
 
 ## Installation PWA
 
