@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1, user-scalable=no">
+  <meta name="theme-color" content="#0b3d3a">
+  <meta name="description" content="Chango, le puzzle du rituel des 3 cases. Choisis 3 cases, découvre tes pouvoirs, nettoie le plateau.">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Chango">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/icons/favicon-32.png">
+  <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+  <link rel="stylesheet" href="styles.css?v=21">
+  <title>Chango — Le Rituel des 3 Cases</title>
+</head>
+<body>
+  <div id="app">
+    <div class="bg" aria-hidden="true">
+      <div class="bg__glow bg__glow--one"></div>
+      <div class="bg__glow bg__glow--two"></div>
+      <div class="leaf leaf--tl"></div>
+      <div class="leaf leaf--tr"></div>
+      <div class="leaf leaf--bl"></div>
+      <div class="leaf leaf--br"></div>
+      <div class="fireflies" id="fireflies"></div>
+    </div>
+
+    <!-- ================= HOME ================= -->
+    <section id="screen-home" class="screen screen--home is-active" aria-label="Accueil">
+      <header class="home-top">
+        <button id="btn-settings" class="icon-btn" aria-label="Réglages" title="Réglages">
+          <svg viewBox="0 0 24 24" width="21" height="21" aria-hidden="true" fill="currentColor"><path d="M19.4 13a7.6 7.6 0 0 0 .1-1 7.6 7.6 0 0 0-.1-1l2-1.6a.5.5 0 0 0 .1-.6l-1.9-3.3a.5.5 0 0 0-.6-.2l-2.4 1a7 7 0 0 0-1.7-1l-.4-2.5a.5.5 0 0 0-.5-.4h-3.8a.5.5 0 0 0-.5.4l-.4 2.5a7 7 0 0 0-1.7 1l-2.4-1a.5.5 0 0 0-.6.2L3.3 8.8a.5.5 0 0 0 .1.6L5.4 11a7.6 7.6 0 0 0 0 2l-2 1.6a.5.5 0 0 0-.1.6l1.9 3.3c.1.2.4.3.6.2l2.4-1a7 7 0 0 0 1.7 1l.4 2.5c0 .2.2.4.5.4h3.8c.3 0 .5-.2.5-.4l.4-2.5a7 7 0 0 0 1.7-1l2.4 1c.2.1.5 0 .6-.2l1.9-3.3a.5.5 0 0 0-.1-.6l-2-1.6zM12 15.5a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7z"/></svg>
+        </button>
+        <button id="btn-install" class="pill-btn install-pill" hidden>Installer</button>
+      </header>
+
+      <div class="home-scroll">
+        <div class="logo-wrap">
+          <div class="logo" aria-label="Chango">CHANGO</div>
+          <p class="tagline">Le Rituel des 3 Cases</p>
+        </div>
+
+        <div class="mascot mascot--home" id="mascot-home" aria-hidden="true"></div>
+
+        <div class="home-panel">
+          <p class="home-intro">Choisis <strong>3 cases</strong>, découvre tes pouvoirs,<br>et nettoie le plateau avant que Chango ne se moque de toi.</p>
+
+          <div class="difficulty-list" id="difficulty-list" role="radiogroup" aria-label="Difficulté">
+            <button class="difficulty-card is-selected" data-difficulty="easy" role="radio" aria-checked="true">
+              <span class="difficulty-icon" aria-hidden="true">🌱</span>
+              <span class="difficulty-name">Facile</span>
+              <span class="difficulty-meta">6×6 · 4 fruits</span>
+              <span class="difficulty-best" id="best-easy">—</span>
+              <span class="difficulty-stars" id="stars-easy" aria-label="0 étoile">☆☆☆</span>
+            </button>
+            <button class="difficulty-card" data-difficulty="medium" role="radio" aria-checked="false">
+              <span class="difficulty-icon" aria-hidden="true">🔥</span>
+              <span class="difficulty-name">Moyen</span>
+              <span class="difficulty-meta">7×7 · 5 fruits</span>
+              <span class="difficulty-best" id="best-medium">—</span>
+              <span class="difficulty-stars" id="stars-medium" aria-label="0 étoile">☆☆☆</span>
+            </button>
+            <button class="difficulty-card" data-difficulty="hard" role="radio" aria-checked="false">
+              <span class="difficulty-icon" aria-hidden="true">💀</span>
+              <span class="difficulty-name">Difficile</span>
+              <span class="difficulty-meta">8×8 · 6 fruits</span>
+              <span class="difficulty-best" id="best-hard">—</span>
+              <span class="difficulty-stars" id="stars-hard" aria-label="0 étoile">☆☆☆</span>
+            </button>
+          </div>
+
+          <button id="btn-play" class="btn btn--primary btn--xl">Jouer</button>
+          <button id="btn-howto" class="btn btn--ghost">Comment jouer ?</button>
+        </div>
+
+        <footer class="home-footer">Fait avec 🥭 pour les petits malins.</footer>
+      </div>
+    </section>
+
+    <!-- ================= MAP ================= -->
+    <section id="screen-map" class="screen screen--map" aria-label="Carte des étapes">
+      <header class="map-top">
+        <button id="map-back" class="tile-btn" aria-label="Retour">
+          <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M14.5 5.5 8 12l6.5 6.5" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <div class="coin-pill" aria-label="Tes pièces">
+          <span class="coin-ico" aria-hidden="true"></span>
+          <strong id="map-coins">0</strong>
+        </div>
+        <button id="map-settings" class="tile-btn" aria-label="Réglages">
+          <svg viewBox="0 0 24 24" width="21" height="21" aria-hidden="true" fill="currentColor"><path d="M19.4 13a7.6 7.6 0 0 0 .1-1 7.6 7.6 0 0 0-.1-1l2-1.6a.5.5 0 0 0 .1-.6l-1.9-3.3a.5.5 0 0 0-.6-.2l-2.4 1a7 7 0 0 0-1.7-1l-.4-2.5a.5.5 0 0 0-.5-.4h-3.8a.5.5 0 0 0-.5.4l-.4 2.5a7 7 0 0 0-1.7 1l-2.4-1a.5.5 0 0 0-.6.2L3.3 8.8a.5.5 0 0 0 .1.6L5.4 11a7.6 7.6 0 0 0 0 2l-2 1.6a.5.5 0 0 0-.1.6l1.9 3.3c.1.2.4.3.6.2l2.4-1a7 7 0 0 0 1.7 1l.4 2.5c0 .2.2.4.5.4h3.8c.3 0 .5-.2.5-.4l.4-2.5a7 7 0 0 0 1.7-1l2.4 1c.2.1.5 0 .6-.2l1.9-3.3a.5.5 0 0 0-.1-.6l-2-1.6zM12 15.5a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7z"/></svg>
+        </button>
+      </header>
+
+      <h1 class="map-title">La Carte du Rituel</h1>
+
+      <div class="map-scroll">
+        <div class="map-container" id="map-container"></div>
+        <div class="map-footer">
+          <div class="star-counter" aria-label="Étoiles totales">
+            <span class="star-big" aria-hidden="true">★</span>
+            <strong id="map-stars">0 / 96</strong>
+          </div>
+          <div class="map-progress" id="map-progress">Étape 1 / 32</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= RITUAL ================= -->
+    <section id="screen-ritual" class="screen screen--ritual" aria-label="Le rituel des 3 cases">
+      <header class="screen-head">
+        <button id="ritual-back" class="icon-btn" aria-label="Retour">←</button>
+        <div class="screen-title">Le Rituel</div>
+        <div class="ritual-count" id="ritual-count">0 / 3</div>
+      </header>
+
+      <div class="ritual-scroll">
+        <div class="ritual-copy">
+          <h2>Choisis 3 cases</h2>
+          <p>La rareté indique la puissance. Le coût est déduit de tes coups.</p>
+        </div>
+
+        <div class="rarity-legend" aria-hidden="true">
+          <span class="legend-chip legend-chip--common"><i></i>Commune · 0</span>
+          <span class="legend-chip legend-chip--rare"><i></i>Rare · 1</span>
+          <span class="legend-chip legend-chip--epic"><i></i>Épique · 2</span>
+        </div>
+
+        <div class="cases" id="cases" role="group" aria-label="Six cases à ouvrir"></div>
+
+        <div class="ritual-summary" id="ritual-summary">
+          <div class="ritual-summary__row">
+            <span>Coût du rituel</span>
+            <strong><span id="ritual-cost">0</span> coup<span id="ritual-cost-plural"></span></strong>
+          </div>
+          <div class="ritual-summary__row">
+            <span>Coups pour jouer</span>
+            <strong id="ritual-moves">16</strong>
+          </div>
+        </div>
+
+        <p class="ritual-tip">Astuce : les cases épiques sont puissantes, mais elles coûtent cher. À toi de doser.</p>
+      </div>
+
+      <button id="btn-confirm-ritual" class="btn btn--primary btn--xl" disabled>Ouvrir les cases</button>
+    </section>
+
+    <!-- ================= GAME ================= -->
+    <section id="screen-game" class="screen screen--game" aria-label="Plateau de jeu">
+      <header class="game-hud">
+        <div class="hud-left">
+          <button id="game-pause" class="icon-btn icon-btn--small" aria-label="Pause">
+            <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="currentColor"><rect x="6" y="4.5" width="4.2" height="15" rx="1.6"/><rect x="13.8" y="4.5" width="4.2" height="15" rx="1.6"/></svg>
+          </button>
+          <div class="mascot mascot--hud" id="mascot-game" aria-hidden="true"></div>
+        </div>
+        <div class="hud-center">
+          <div class="hud-scoreline">
+            <span class="hud-label">Score</span>
+            <strong id="hud-score">0</strong>
+            <span class="hud-target-label" id="hud-target-label">/ 600</span>
+          </div>
+          <div class="target-bar" aria-hidden="true"><div id="target-fill"></div></div>
+        </div>
+        <div class="hud-right">
+          <span class="hud-label">Coups</span>
+          <strong id="hud-moves">16</strong>
+        </div>
+      </header>
+
+      <div class="game-statusline">
+        <span id="target-check" class="target-check" hidden>✓ Objectif atteint</span>
+        <span id="game-difficulty" class="game-difficulty">Facile</span>
+      </div>
+
+      <div class="board-wrap">
+        <div class="board-frame">
+          <div class="board-field" id="board-field" role="grid" aria-label="Plateau de fruits"></div>
+          <div class="combo-badge" id="combo-badge" hidden>x1.5</div>
+          <div class="x2-badge" id="x2-badge" hidden>x2 · 3</div>
+        </div>
+      </div>
+
+      <div class="power-belt" id="power-belt" aria-label="Tes pouvoirs"></div>
+      <div class="joker-palette" id="joker-palette" hidden aria-label="Choisis une couleur"></div>
+      <div class="game-hint" id="game-hint">Tape un groupe de 2 fruits ou plus.</div>
+    </section>
+
+    <!-- ================= REVEAL OVERLAY ================= -->
+    <div id="reveal-overlay" class="overlay overlay--reveal" aria-hidden="true">
+      <div class="reveal-rays" aria-hidden="true"></div>
+      <div class="reveal-card">
+        <div class="reveal-step" id="reveal-step">1 / 3</div>
+        <div class="reveal-case" id="reveal-case" aria-hidden="true"></div>
+        <div class="reveal-power" id="reveal-power">
+          <div class="power-big-icon" id="reveal-power-icon" aria-hidden="true"></div>
+          <div class="power-rarity" id="reveal-power-tier">Rare · Niveau II</div>
+          <h3 id="reveal-power-name">Bombe</h3>
+          <p id="reveal-power-desc">Éclate une zone de 4×4.</p>
+        </div>
+        <button id="reveal-next" class="btn btn--primary">Suivant</button>
+      </div>
+    </div>
+
+    <!-- ================= RESULT OVERLAY ================= -->
+    <div id="result-overlay" class="overlay" aria-hidden="true">
+      <div class="win-wrap">
+        <div class="win-rays" aria-hidden="true"></div>
+        <div class="win-trophy" id="result-trophy" aria-hidden="true">
+          <svg viewBox="0 0 120 110" width="94" height="86">
+            <defs>
+              <linearGradient id="goldGrad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#ffe98a"/>
+                <stop offset=".55" stop-color="#ffc93c"/>
+                <stop offset="1" stop-color="#f2a516"/>
+              </linearGradient>
+            </defs>
+            <path d="M28 18h64v24c0 19-14 34-32 34S28 61 28 42z" fill="url(#goldGrad)" stroke="#e08900" stroke-width="3" stroke-linejoin="round"/>
+            <path d="M28 24H15c0 17 8 27 21 30" fill="none" stroke="#f2a516" stroke-width="7" stroke-linecap="round"/>
+            <path d="M92 24h13c0 17-8 27-21 30" fill="none" stroke="#f2a516" stroke-width="7" stroke-linecap="round"/>
+            <path d="M60 27l4.4 8.9 9.8 1.4-7.1 6.9 1.7 9.8L60 49.2l-8.8 4.8 1.7-9.8-7.1-6.9 9.8-1.4z" fill="#fff8dc" stroke="#e08900" stroke-width="1.6" stroke-linejoin="round"/>
+            <path d="M53 76h14v10H53z" fill="#e8a013"/>
+            <rect x="36" y="86" width="48" height="13" rx="5" fill="url(#goldGrad)" stroke="#e08900" stroke-width="3"/>
+          </svg>
+        </div>
+        <div class="win-card">
+          <div class="win-confetti" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+          <div class="mascot mascot--result" id="mascot-result" aria-hidden="true" hidden></div>
+          <h2 id="result-title" class="win-title">Bien joué !</h2>
+          <div class="win-ribbon"><span id="result-sub">Chango est impressionné.</span></div>
+          <div class="result-stars" id="result-stars" aria-label="Étoiles">☆☆☆</div>
+          <div class="win-rewards">
+            <div class="win-pill">
+              <span class="coin-ico" aria-hidden="true"></span>
+              <span class="win-pill__text"><strong>+<span id="result-coins-earned">0</span></strong><em>pièces gagnées</em></span>
+            </div>
+            <div class="win-pill">
+              <span class="gem-ico" aria-hidden="true"></span>
+              <span class="win-pill__text"><strong>+<span id="result-gems-earned">0</span></strong><em>gemmes gagnées</em></span>
+            </div>
+          </div>
+          <div class="result-stats">
+            <div><span>Score</span><strong id="result-score">0</strong></div>
+            <div><span>Objectif</span><strong id="result-target">0</strong></div>
+            <div><span>Record</span><strong id="result-best">0</strong></div>
+          </div>
+          <p class="result-total">Total : <strong id="result-coins-total">0</strong> pièces</p>
+          <p class="result-tip" id="result-tip"></p>
+          <div class="result-actions">
+            <button id="btn-result-continue" class="btn btn--primary btn--win" hidden>
+              <span class="btn-ico" aria-hidden="true"></span>Suivant
+            </button>
+            <button id="btn-replay" class="btn btn--soft btn--win">
+              Rejouer ce niveau
+            </button>
+            <button id="btn-result-home" class="btn btn--link">
+              Accueil
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ================= SETTINGS ================= -->
+    <div id="settings-overlay" class="overlay" aria-hidden="true">
+      <div class="modal">
+        <header class="modal-head">
+          <h2>Réglages</h2>
+          <button id="settings-close" class="icon-btn" aria-label="Fermer">✕</button>
+        </header>
+        <div class="setting-row">
+          <div><strong>Son</strong><span>Pops, récompenses et fanfares.</span></div>
+          <label class="switch"><input type="checkbox" id="setting-sound" checked><span></span></label>
+        </div>
+        <div class="setting-row">
+          <div><strong>Vibrations</strong><span>Sur les téléphones compatibles.</span></div>
+          <label class="switch"><input type="checkbox" id="setting-vibrations" checked><span></span></label>
+        </div>
+        <div class="setting-row">
+          <div><strong>Réduire les animations</strong><span>Moins de particules, plus de calme.</span></div>
+          <label class="switch"><input type="checkbox" id="setting-motion"><span></span></label>
+        </div>
+        <button id="setting-install" class="btn btn--soft" hidden>Installer Chango</button>
+        <button id="setting-reset" class="btn btn--danger-ghost">Réinitialiser mes records</button>
+        <p class="modal-note">Chango MVP · v0.1 · joue hors-ligne après installation.</p>
+      </div>
+    </div>
+
+    <!-- ================= HOW TO ================= -->
+    <div id="howto-overlay" class="overlay" aria-hidden="true">
+      <div class="modal modal--howto">
+        <header class="modal-head">
+          <h2>Comment jouer</h2>
+          <button id="howto-close" class="icon-btn" aria-label="Fermer">✕</button>
+        </header>
+        <ol class="howto-steps">
+          <li>
+            <span class="howto-num">1</span>
+            <div><strong>Choisis 3 cases</strong><p>Chaque case cache un pouvoir. La couleur indique la rareté, donc la puissance… et le coût en coups.</p></div>
+          </li>
+          <li>
+            <span class="howto-num">2</span>
+            <div><strong>Nettoie le plateau</strong><p>Tape un groupe de 2 fruits identiques ou plus. Plus le groupe est gros, plus tu marques de points.</p></div>
+          </li>
+          <li>
+            <span class="howto-num">3</span>
+            <div><strong>Atteins l'objectif</strong><p>Utilise tes pouvoirs au bon moment. Enchaîne les clears pour monter ton combo. Et garde un œil sur tes coups.</p></div>
+          </li>
+        </ol>
+        <div class="howto-legend">
+          <span><i class="dot dot--common"></i>Commune</span>
+          <span><i class="dot dot--rare"></i>Rare</span>
+          <span><i class="dot dot--epic"></i>Épique</span>
+        </div>
+        <button id="howto-play" class="btn btn--primary">Compris, je joue</button>
+      </div>
+    </div>
+
+    <!-- ================= OBJECTIF ATTEINT ================= -->
+    <div id="target-overlay" class="overlay" aria-hidden="true">
+      <div class="win-wrap win-wrap--target">
+        <div class="win-rays" aria-hidden="true"></div>
+        <div class="win-trophy" aria-hidden="true">
+          <svg viewBox="0 0 120 110" width="94" height="86">
+            <defs>
+              <linearGradient id="goldGrad2" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#ffe98a"/>
+                <stop offset=".55" stop-color="#ffc93c"/>
+                <stop offset="1" stop-color="#f2a516"/>
+              </linearGradient>
+            </defs>
+            <path d="M28 18h64v24c0 19-14 34-32 34S28 61 28 42z" fill="url(#goldGrad2)" stroke="#e08900" stroke-width="3" stroke-linejoin="round"/>
+            <path d="M28 24H15c0 17 8 27 21 30" fill="none" stroke="#f2a516" stroke-width="7" stroke-linecap="round"/>
+            <path d="M92 24h13c0 17-8 27-21 30" fill="none" stroke="#f2a516" stroke-width="7" stroke-linecap="round"/>
+            <path d="M60 27l4.4 8.9 9.8 1.4-7.1 6.9 1.7 9.8L60 49.2l-8.8 4.8 1.7-9.8-7.1-6.9 9.8-1.4z" fill="#fff8dc" stroke="#e08900" stroke-width="1.6" stroke-linejoin="round"/>
+            <path d="M53 76h14v10H53z" fill="#e8a013"/>
+            <rect x="36" y="86" width="48" height="13" rx="5" fill="url(#goldGrad2)" stroke="#e08900" stroke-width="3"/>
+          </svg>
+        </div>
+        <div class="win-card">
+          <div class="win-confetti" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+          <h2 class="win-title">Objectif atteint !</h2>
+          <div class="win-ribbon"><span id="target-sub">Chango est impressionné.</span></div>
+          <div class="result-stars" id="target-stars" aria-label="Étoiles">★☆☆</div>
+          <div class="result-actions">
+            <button id="btn-target-next" class="btn btn--primary btn--win">
+              <span class="btn-ico" aria-hidden="true"></span>Suivant
+            </button>
+            <button id="btn-target-continue" class="btn btn--soft btn--win">Continuer à jouer</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ================= PAUSE ================= -->
+    <div id="pause-overlay" class="overlay" aria-hidden="true">
+      <div class="modal modal--small">
+        <h2>Pause</h2>
+        <p>Chango prend une banane. Le plateau t'attend.</p>
+        <button id="btn-resume" class="btn btn--primary">Reprendre</button>
+        <button id="btn-quit" class="btn btn--ghost">Quitter la partie</button>
+      </div>
+    </div>
+
+    <!-- ================= INSTALL HELP ================= -->
+    <div id="install-overlay" class="overlay" aria-hidden="true">
+      <div class="modal">
+        <header class="modal-head">
+          <h2>Installer Chango</h2>
+          <button id="install-close" class="icon-btn" aria-label="Fermer">✕</button>
+        </header>
+        <div id="install-help-content">
+          <p><strong>Sur iPhone / iPad :</strong> ouvre Chango dans Safari, tape sur <strong>Partager</strong> (le carré avec une flèche), puis <strong>« Sur l'écran d'accueil »</strong>.</p>
+          <p><strong>Sur Android :</strong> ouvre Chango dans Chrome, tape sur le menu <strong>⋮</strong>, puis <strong>« Installer l'application »</strong> ou <strong>« Ajouter à l'écran d'accueil »</strong>.</p>
+          <p>Une fois installé, Chango s'ouvre comme une app et fonctionne hors-ligne.</p>
+        </div>
+        <button id="install-help-close" class="btn btn--primary">Compris</button>
+      </div>
+    </div>
+
+    <canvas id="fx-canvas" aria-hidden="true"></canvas>
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+    <noscript><p class="noscript">Chango a besoin de JavaScript pour jouer.</p></noscript>
+  </div>
+
+  <script type="module" src="src/main.js?v=25"></script>
+</body>
+</html>
